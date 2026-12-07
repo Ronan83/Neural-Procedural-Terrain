@@ -6,7 +6,7 @@ CIS 5660 Fall 2026 Final Project — Xuan Zhu
 
 A real-time WebGPU world of snowy mountains, grass and a day-night sky, ray-marched in a compute shader. The rocks are **neural SDFs**: procedural rock shapes distilled in PyTorch into small hash-grid networks, then evaluated by my own WGSL kernels inside the ray marcher, optimized and measured with GPU timestamps.
 
-- **Live demo:** https://ronan83.github.io/final-project/ (needs a browser with WebGPU, e.g. Chrome 113+). Turn on **fly-through** for a hands-free tour, or fly with WASD/QE and drag to look.
+- **Live demo:** https://ronan83.github.io/final-project/ (needs a browser with WebGPU, e.g. Chrome 113+). Turn on **fly-through** for a hands-free tour, press keys 1–5 for saved views, or fly with WASD/QE and drag to look.
 - **Fly-through video:** [images/final_flythrough.mp4](images/final_flythrough.mp4) (34 s, from afternoon over the valley through sunset into a starry night, rendered on an RTX 5070 Laptop GPU and recorded frame by frame, so it plays perfectly smoothly).
 
 <img src="images/final_flythrough.webp" width="100%" alt="Fly-through from afternoon into sunset">
@@ -47,8 +47,23 @@ One day in the same place: the sun rises, crosses the sky and sets, and the star
   </tr>
 </table>
 
-Every shot can be reproduced from the URL, for example the sunset above:
-`?view=-160,35,230,1.212,-0.06&time=0.742&animate=0`. The options are `view=x,y,z,yaw,pitch` (camera), `time=` (time of day in [0, 1)), `animate=0` (stop the day cycle), `scale=` (render scale), `fly=1` (start the fly-through), `grass=0`, `ui=0` (hide the panel), `daySeconds=` (length of a day) and `record=` (record a video of that many seconds). In the app, keys 1-5 jump to saved views.
+Every shot can be reproduced from a URL. For example, this link opens the sunset at the top of this page:
+[ronan83.github.io/final-project/?view=-160,35,230,1.212,-0.06&time=0.742&animate=0](https://ronan83.github.io/final-project/?view=-160,35,230,1.212,-0.06&time=0.742&animate=0)
+
+| Option | Meaning |
+|---|---|
+| `view=x,y,z,yaw,pitch` | Camera position and direction |
+| `time=0.742` | Time of day in [0, 1) |
+| `animate=0` | Stop the day cycle |
+| `daySeconds=120` | Length of one day in seconds (default 60) |
+| `scale=0.75` | Render scale in [0.25, 1] (default 0.5) |
+| `fly=1` | Start the fly-through |
+| `flyStart=21` | Start the fly-through this many seconds into its loop |
+| `grass=0` | Start without grass |
+| `ui=0` | Hide the panel and the stats |
+| `record=40` | Record a video of this many seconds |
+
+In the app, keys 1–5 jump to saved views: 1 noon panorama, 2 sunset over the range, 3 night sky, 4 neural rocks (benchmark view), 5 grass at golden hour.
 
 ### Inspiration
 The look comes from two places I photographed: the snowy peaks and dark pine forests around Copper Mountain, Colorado, on a road trip in May 2026, and the green hills above the lake at Del Valle Regional Park in the San Francisco Bay Area in spring 2025. Left: my photos. Right: the renderer.
