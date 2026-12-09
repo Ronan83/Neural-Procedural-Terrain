@@ -6,7 +6,7 @@ CIS 5660 Fall 2026 Final Project — Xuan Zhu
 
 A real-time WebGPU world of snowy mountains, grass and a day-night sky, ray-marched in a compute shader. The rocks are **neural SDFs**: procedural rock shapes distilled in PyTorch into small hash-grid networks, then evaluated by my own WGSL kernels inside the ray marcher, optimized and measured with GPU timestamps.
 
-- **Live demo:** https://ronan83.github.io/final-project/ (needs a browser with WebGPU, e.g. Chrome 113+). Turn on **fly-through** for a hands-free tour, press keys 1–5 for saved views, or fly with WASD/QE and drag to look.
+- **Live demo:** https://ronan83.github.io/Neural-Procedural-Terrain/ (needs a browser with WebGPU, e.g. Chrome 113+). Turn on **fly-through** for a hands-free tour, press keys 1–5 for saved views, or fly with WASD/QE and drag to look.
 - **Fly-through video:** [images/final_flythrough.mp4](images/final_flythrough.mp4) (34 s, from afternoon over the valley through sunset into a starry night, rendered on an RTX 5070 Laptop GPU and recorded frame by frame, so it plays perfectly smoothly).
 
 <img src="images/final_flythrough.webp" width="100%" alt="Fly-through from afternoon into sunset">
